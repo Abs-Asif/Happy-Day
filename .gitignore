@@ -1,0 +1,13 @@
+# Android build ignore
+.gradle/
+build/
+app/build/
+*.apk
+*.ap_
+*.keystore
+!app/dummy.keystore
+local.properties
+.navigation/
+captures/
+.externalNativeBuild
+.cxx
