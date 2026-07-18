@@ -1,0 +1,63 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+}
+
+import java.text.SimpleDateFormat
+import java.util.Date
+
+// Generate version name/code based on date and time: 2026.07.18.11.16
+def getVersionName() {
+    def sdf = new SimpleDateFormat("yyyy.MM.dd.HH.mm")
+    return sdf.format(new Date())
+}
+
+android {
+    namespace "Abdullah.and.monalisa"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "Abdullah.and.monalisa"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName getVersionName()
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("dummy.keystore")
+            storePassword "dummyPassword"
+            keyAlias "dummyAlias"
+            keyPassword "dummyPassword"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+    kotlinOptions {
+        jvmTarget = "21"
+    }
+}
+
+dependencies {
+    implementation libs.androidx.core.ktx
+    implementation libs.androidx.appcompat
+    implementation libs.material
+    implementation libs.androidx.constraintlayout
+
+    testImplementation libs.junit
+    androidTestImplementation libs.androidx.junit
+    androidTestImplementation libs.androidx.espresso.core
+}

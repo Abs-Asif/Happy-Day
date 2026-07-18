@@ -1,0 +1,10 @@
+<resources>
+    <color name="ic_launcher_background">#FFE4E1</color> <!-- Misty Rose pastel pink -->
+    <color name="primary">#E91E63</color>
+    <color name="primary_dark">#C2185B</color>
+    <color name="accent">#FF4081</color>
+    <color name="background_pink">#FFF0F5</color> <!-- Lavender Blush soft pink -->
+    <color name="card_background">#FFFFFF</color>
+    <color name="text_dark">#2C2C2C</color>
+    <color name="text_muted">#757575</color>
+</resources>
