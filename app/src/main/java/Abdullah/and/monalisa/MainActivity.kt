@@ -75,11 +75,19 @@ class MainActivity : AppCompatActivity() {
         tvCountdownDays3 = findViewById(R.id.tvCountdownDays3)
         tvAgeOrDuration3 = findViewById(R.id.tvAgeOrDuration3)
 
-        // Request notification permission for Android 13+
-        requestNotificationPermission()
+        try {
+            // Request notification permission for Android 13+
+            requestNotificationPermission()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
 
-        // Set up reminders
-        ReminderReceiver.scheduleAllReminders(this)
+        try {
+            // Set up reminders
+            ReminderReceiver.scheduleAllReminders(this)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     override fun onResume() {
