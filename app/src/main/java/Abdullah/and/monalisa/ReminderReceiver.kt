@@ -49,7 +49,7 @@ class ReminderReceiver : BroadcastReceiver() {
         )
 
         val notification = NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(R.drawable.ic_flower) // New flower icon
+            .setSmallIcon(R.drawable.ic_love) // Love icon
             .setContentTitle(eventName)
             .setContentText(message)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)

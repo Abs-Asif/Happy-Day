@@ -12,6 +12,11 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import android.animation.Keyframe
+import android.animation.ObjectAnimator
+import android.animation.PropertyValuesHolder
+import android.animation.ValueAnimator
+import android.view.animation.AccelerateDecelerateInterpolator
 import com.google.android.material.card.MaterialCardView
 import java.time.LocalDate
 
@@ -87,6 +92,35 @@ class MainActivity : AppCompatActivity() {
             ReminderReceiver.scheduleAllReminders(this)
         } catch (e: Exception) {
             e.printStackTrace()
+        }
+
+        try {
+            // Start heartbeat pulse animation on the love icons
+            startPulseAnimation(ivIcon1)
+            startPulseAnimation(ivIcon2)
+            startPulseAnimation(ivIcon3)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    private fun startPulseAnimation(imageView: ImageView) {
+        val kf0 = Keyframe.ofFloat(0f, 1f)
+        val kf1 = Keyframe.ofFloat(0.15f, 1.2f)
+        val kf2 = Keyframe.ofFloat(0.3f, 1.05f)
+        val kf3 = Keyframe.ofFloat(0.45f, 1.25f)
+        val kf4 = Keyframe.ofFloat(0.7f, 1f)
+        val kf5 = Keyframe.ofFloat(1f, 1f)
+
+        val pvhX = PropertyValuesHolder.ofKeyframe("scaleX", kf0, kf1, kf2, kf3, kf4, kf5)
+        val pvhY = PropertyValuesHolder.ofKeyframe("scaleY", kf0, kf1, kf2, kf3, kf4, kf5)
+
+        ObjectAnimator.ofPropertyValuesHolder(imageView, pvhX, pvhY).apply {
+            duration = 1500
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.RESTART
+            interpolator = AccelerateDecelerateInterpolator()
+            start()
         }
     }
 
@@ -193,7 +227,7 @@ class MainActivity : AppCompatActivity() {
             // Marriage event
             if (today.isBefore(event.originalDate)) {
                 // Not married yet
-                tvAgeOrDuration.text = AnniversaryCalculator.toBanglaDigits("বিয়ে হতে বাকি সময় (শুভ পরিণয়: ২৯ মে ২০২৬)")
+                tvAgeOrDuration.text = AnniversaryCalculator.toBanglaDigits("বিয়ে হতে বাকি সময় (শুভ পরিণয়: 9 জানুয়ারি 2026)")
             } else {
                 val durationYMD = AnniversaryCalculator.calculateYMDDiff(event.originalDate, today)
                 val durationString = "বিবাহিত জীবনের অতিক্রান্ত সময়: ${durationYMD.years} বছর ${durationYMD.months} মাস ${durationYMD.days} দিন"
