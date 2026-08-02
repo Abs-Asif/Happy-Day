@@ -1,0 +1,46 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54">
+        <!-- Petal 1 (Top) -->
+        <path
+            android:fillColor="#FF69B4"
+            android:pathData="M54,54 C50,30 44,14 54,14 C64,14 58,30 54,54 Z" />
+        <!-- Petal 2 (Top-Right) -->
+        <path
+            android:fillColor="#FF69B4"
+            android:pathData="M54,54 C71,37 82,26 89,33 C96,40 85,51 54,54 Z" />
+        <!-- Petal 3 (Right) -->
+        <path
+            android:fillColor="#FF69B4"
+            android:pathData="M54,54 C78,50 94,44 94,54 C94,64 78,58 54,54 Z" />
+        <!-- Petal 4 (Bottom-Right) -->
+        <path
+            android:fillColor="#FF69B4"
+            android:pathData="M54,54 C71,71 82,82 75,89 C68,96 57,85 54,54 Z" />
+        <!-- Petal 5 (Bottom) -->
+        <path
+            android:fillColor="#FF69B4"
+            android:pathData="M54,54 C58,78 64,94 54,94 C44,94 50,78 54,54 Z" />
+        <!-- Petal 6 (Bottom-Left) -->
+        <path
+            android:fillColor="#FF69B4"
+            android:pathData="M54,54 C37,71 26,82 19,75 C12,68 23,57 54,54 Z" />
+        <!-- Petal 7 (Left) -->
+        <path
+            android:fillColor="#FF69B4"
+            android:pathData="M54,54 C30,58 14,64 14,54 C14,44 30,50 54,54 Z" />
+        <!-- Petal 8 (Top-Left) -->
+        <path
+            android:fillColor="#FF69B4"
+            android:pathData="M54,54 C37,37 26,26 33,19 C40,12 51,23 54,54 Z" />
+        <!-- Center core of the flower -->
+        <path
+            android:fillColor="#FFD700"
+            android:pathData="M54,54m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0" />
+    </group>
+</vector>

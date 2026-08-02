@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Happy Day</string>
+    <string name="app_name">শুভ দিন</string>
     <string name="title_married_since">আমাদের বিয়ের পর থেকে অতিক্রান্ত সময়</string>
     <string name="title_next_anniversary">পরবর্তী বিবাহবার্ষিকী আসতে বাকি সময়</string>
     <string name="years_months_days_label">বছর, মাস এবং দিন</string>
