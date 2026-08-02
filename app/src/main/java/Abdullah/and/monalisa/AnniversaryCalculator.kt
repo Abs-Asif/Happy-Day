@@ -23,9 +23,9 @@ object AnniversaryCalculator {
     )
 
     val trackedEvents = listOf(
-        EventInfo("মোনালিসার জন্মদিন", LocalDate.of(2008, 7, 5), isBirthday = true, personName = "মোনালিসা"),
-        EventInfo("আসিফের জন্মদিন", LocalDate.of(2003, 2, 18), isBirthday = true, personName = "আসিফ"),
-        EventInfo("মোনালিসা ও আসিফের বিবাহবার্ষিকী", LocalDate.of(2026, 5, 29), isBirthday = false)
+        EventInfo("মনিকার জন্মদিন", LocalDate.of(2009, 9, 20), isBirthday = true, personName = "মনিকা"),
+        EventInfo("আতিকের জন্মদিন", LocalDate.of(2001, 11, 7), isBirthday = true, personName = "আতিক"),
+        EventInfo("আতিক ও মনিকার বিবাহবার্ষিকী", LocalDate.of(2026, 1, 9), isBirthday = false)
     )
 
     /**
