@@ -1,194 +1,276 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_pink"
-    android:fillViewport="true">
+    android:background="@color/background_pink">
 
-    <LinearLayout
+    <!-- Sparkle background effect -->
+    <Abdullah.and.monalisa.SparkleView
+        android:id="@+id/sparkleView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:padding="24dp">
+        android:layout_height="match_parent" />
 
-        <!-- App Icon Header -->
-        <ImageView
-            android:id="@+id/appLogo"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="8dp"
-            android:contentDescription="@string/app_name"
-            app:srcCompat="@drawable/ic_cake" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textColor="@color/primary"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:fontFamily="@font/li_ador_noirrit_regular"
-            android:layout_marginBottom="24dp" />
-
-        <!-- Card 1: Married Days Counter -->
-        <com.google.android.material.card.MaterialCardView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            app:cardBackgroundColor="@color/card_background"
-            app:strokeWidth="0dp">
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="20dp">
 
-            <LinearLayout
+            <!-- Card 1: Next Event (Top) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="6dp"
+                app:cardBackgroundColor="@color/card_background"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="@color/accent">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/title_married_since"
-                    android:textColor="@color/primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/li_ador_noirrit_regular"
-                    android:layout_marginBottom="16dp" />
-
-                <!-- Years, Months, Days Format -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/years_months_days_label"
-                    android:textColor="@color/text_muted"
-                    android:textSize="12sp"
-                    android:fontFamily="@font/li_ador_noirrit_regular" />
-
-                <TextView
-                    android:id="@+id/tvMarriedYMD"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_dark"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/li_ador_noirrit_regular"
-                    android:layout_marginBottom="12dp"
-                    tools:text="০ বছর ০ মাস ০ দিন" />
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="24dp">
 
-                <!-- Only Months, Days Format -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/months_days_label"
-                    android:textColor="@color/text_muted"
-                    android:textSize="12sp"
-                    android:fontFamily="@font/li_ador_noirrit_regular" />
+                    <ImageView
+                        android:id="@+id/ivIcon1"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="8dp"
+                        android:contentDescription="Event Icon"
+                        android:tint="@color/primary"
+                        app:srcCompat="@drawable/ic_flower" />
 
-                <TextView
-                    android:id="@+id/tvMarriedMD"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/text_dark"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/li_ador_noirrit_regular"
-                    android:layout_marginBottom="12dp"
-                    tools:text="০ মাস ০ দিন" />
+                    <TextView
+                        android:id="@+id/tvTitle1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ইভেন্ট ১"
+                        android:textColor="@color/primary"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/li_ador_noirrit_regular"
+                        android:layout_marginBottom="6dp"
+                        android:gravity="center" />
 
-                <!-- Only Days Format -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/only_days_label"
-                    android:textColor="@color/text_muted"
-                    android:textSize="12sp"
-                    android:fontFamily="@font/li_ador_noirrit_regular" />
+                    <TextView
+                        android:id="@+id/tvCountdownMD1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_dark"
+                        android:textSize="18sp"
+                        android:fontFamily="@font/li_ador_noirrit_regular"
+                        android:layout_marginBottom="4dp"
+                        android:gravity="center"
+                        tools:text="০ মাস ০ দিন বাকি" />
 
-                <TextView
-                    android:id="@+id/tvMarriedDays"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/text_dark"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/li_ador_noirrit_regular"
-                    tools:text="০ দিন" />
+                    <TextView
+                        android:id="@+id/tvCountdownDays1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/accent"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/li_ador_noirrit_regular"
+                        android:layout_marginBottom="12dp"
+                        android:gravity="center"
+                        tools:text="শুধুমাত্র ০ দিন" />
 
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    <View
+                        android:layout_width="120dp"
+                        android:layout_height="1dp"
+                        android:background="#FFE4E1"
+                        android:layout_marginBottom="12dp" />
 
-        <!-- Card 2: Next Anniversary Countdown -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            app:cardBackgroundColor="@color/card_background"
-            app:strokeWidth="0dp">
+                    <TextView
+                        android:id="@+id/tvAgeOrDuration1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_muted"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/li_ador_noirrit_regular"
+                        android:gravity="center"
+                        tools:text="অতিক্রান্ত সময় / বয়স" />
 
-            <LinearLayout
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card 2: Second Next Event (Middle) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/card_background"
+                app:strokeWidth="1dp"
+                app:strokeColor="#FFC0CB">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/title_next_anniversary"
-                    android:textColor="@color/primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/li_ador_noirrit_regular"
-                    android:layout_marginBottom="16dp" />
-
-                <!-- Months, Days Format -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/months_days_label"
-                    android:textColor="@color/text_muted"
-                    android:textSize="12sp"
-                    android:fontFamily="@font/li_ador_noirrit_regular" />
-
-                <TextView
-                    android:id="@+id/tvCountdownMD"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_dark"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/li_ador_noirrit_regular"
-                    android:layout_marginBottom="12dp"
-                    tools:text="০ মাস ০ দিন" />
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="20dp">
 
-                <!-- Only Days Format -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/only_days_label"
-                    android:textColor="@color/text_muted"
-                    android:textSize="12sp"
-                    android:fontFamily="@font/li_ador_noirrit_regular" />
+                    <ImageView
+                        android:id="@+id/ivIcon2"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginBottom="8dp"
+                        android:contentDescription="Event Icon"
+                        android:tint="@color/primary"
+                        app:srcCompat="@drawable/ic_flower" />
 
-                <TextView
-                    android:id="@+id/tvCountdownDays"
+                    <TextView
+                        android:id="@+id/tvTitle2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ইভেন্ট ২"
+                        android:textColor="@color/primary"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/li_ador_noirrit_regular"
+                        android:layout_marginBottom="6dp"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:id="@+id/tvCountdownMD2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_dark"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/li_ador_noirrit_regular"
+                        android:layout_marginBottom="4dp"
+                        android:gravity="center"
+                        tools:text="০ মাস ০ দিন বাকি" />
+
+                    <TextView
+                        android:id="@+id/tvCountdownDays2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/accent"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/li_ador_noirrit_regular"
+                        android:layout_marginBottom="10dp"
+                        android:gravity="center"
+                        tools:text="শুধুমাত্র ০ দিন" />
+
+                    <View
+                        android:layout_width="100dp"
+                        android:layout_height="1dp"
+                        android:background="#FFE4E1"
+                        android:layout_marginBottom="10dp" />
+
+                    <TextView
+                        android:id="@+id/tvAgeOrDuration2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_muted"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/li_ador_noirrit_regular"
+                        android:gravity="center"
+                        tools:text="অতিক্রান্ত সময় / বয়স" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card 3: Furthest Event (Bottom) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/card_background"
+                app:strokeWidth="1dp"
+                app:strokeColor="#FFC0CB">
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_dark"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/li_ador_noirrit_regular"
-                    tools:text="০ দিন" />
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="20dp">
 
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    <ImageView
+                        android:id="@+id/ivIcon3"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginBottom="8dp"
+                        android:contentDescription="Event Icon"
+                        android:tint="@color/primary"
+                        app:srcCompat="@drawable/ic_flower" />
 
-    </LinearLayout>
-</ScrollView>
+                    <TextView
+                        android:id="@+id/tvTitle3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ইভেন্ট ৩"
+                        android:textColor="@color/primary"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/li_ador_noirrit_regular"
+                        android:layout_marginBottom="6dp"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:id="@+id/tvCountdownMD3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_dark"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/li_ador_noirrit_regular"
+                        android:layout_marginBottom="4dp"
+                        android:gravity="center"
+                        tools:text="০ মাস ০ দিন বাকি" />
+
+                    <TextView
+                        android:id="@+id/tvCountdownDays3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/accent"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/li_ador_noirrit_regular"
+                        android:layout_marginBottom="10dp"
+                        android:gravity="center"
+                        tools:text="শুধুমাত্র ০ দিন" />
+
+                    <View
+                        android:layout_width="100dp"
+                        android:layout_height="1dp"
+                        android:background="#FFE4E1"
+                        android:layout_marginBottom="10dp" />
+
+                    <TextView
+                        android:id="@+id/tvAgeOrDuration3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_muted"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/li_ador_noirrit_regular"
+                        android:gravity="center"
+                        tools:text="অতিক্রান্ত সময় / বয়স" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

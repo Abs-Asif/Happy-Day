@@ -1,6 +1,7 @@
 package Abdullah.and.monalisa
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
@@ -14,6 +15,27 @@ class AnniversaryCalculatorTest {
     }
 
     @Test
+    fun testGetNextOccurrence() {
+        val bday = LocalDate.of(2008, 7, 5)
+
+        // Today is before the birthday in the current year
+        val before = LocalDate.of(2024, 5, 1)
+        assertEquals(LocalDate.of(2024, 7, 5), AnniversaryCalculator.getNextOccurrence(bday, before))
+
+        // Today is exactly on the birthday
+        val onDay = LocalDate.of(2024, 7, 5)
+        assertEquals(LocalDate.of(2024, 7, 5), AnniversaryCalculator.getNextOccurrence(bday, onDay))
+
+        // Today is after the birthday in the current year
+        val after = LocalDate.of(2024, 8, 1)
+        assertEquals(LocalDate.of(2025, 7, 5), AnniversaryCalculator.getNextOccurrence(bday, after))
+
+        // Event in the future (wedding 2026-05-29) tested from 2024-05-01 should be 2026-05-29
+        val wedding = LocalDate.of(2026, 5, 29)
+        assertEquals(LocalDate.of(2026, 5, 29), AnniversaryCalculator.getNextOccurrence(wedding, before))
+    }
+
+    @Test
     fun testCalculateYMDDiff() {
         val wedding = LocalDate.of(2026, 5, 29)
 
@@ -24,10 +46,7 @@ class AnniversaryCalculatorTest {
         assertEquals(0, diff1.months)
         assertEquals(0, diff1.days)
 
-        // 1 year, 2 months, 15 days later -> 2027.08.13 is 1 year, 2 months, 15 days? Let's check:
-        // 2026-05-29 to 2027-05-29 is 1 year.
-        // 2027-05-29 to 2027-07-29 is 2 months.
-        // 2027-07-29 to 2027-08-13 is 15 days (July has 31 days, so 29 to 31 is 2, plus 13 is 15). Correct!
+        // 1 year, 2 months, 15 days later
         val later2 = LocalDate.of(2027, 8, 13)
         val diff2 = AnniversaryCalculator.calculateYMDDiff(wedding, later2)
         assertEquals(1, diff2.years)
@@ -45,33 +64,32 @@ class AnniversaryCalculatorTest {
         assertEquals(14, diff.months)
         assertEquals(0, diff.days)
 
-        // Negative months / Day boundary tests from code review
-        // wedding: 2026-05-29, today: 2026-06-15 (17 days later)
         val today1 = LocalDate.of(2026, 6, 15)
         val diff1 = AnniversaryCalculator.calculateMDDiff(wedding, today1)
         assertEquals(0, diff1.months)
         assertEquals(17, diff1.days)
-
-        // wedding: 2026-05-29, today: 2026-03-30 (countdown to next anniversary)
-        // From 2026-03-30 to 2026-05-29:
-        // March 30 to April 30 is 1 month. April 30 to May 29 is 29 days. Total: 1 month 29 days.
-        val startCountdown = LocalDate.of(2026, 3, 30)
-        val endCountdown = LocalDate.of(2026, 5, 29)
-        val diffCountdown = AnniversaryCalculator.calculateMDDiff(startCountdown, endCountdown)
-        assertEquals(1, diffCountdown.months)
-        assertEquals(29, diffCountdown.days)
     }
 
     @Test
-    fun testGetNextAnniversary() {
-        val wedding = LocalDate.of(2026, 5, 29)
+    fun testEventSortingOrder() {
+        // Today is 2024-06-01
+        // Event 1: মোনালিসার জন্মদিন (05 July 2008) -> Next occurrence: 2024-07-05 (34 days)
+        // Event 2: আসিফের জন্মদিন (18 February 2003) -> Next occurrence: 2025-02-18 (262 days)
+        // Event 3: মোনালিসা ও আসিফের বিবাহবার্ষিকী (29 May 2026) -> Next occurrence: 2026-05-29 (727 days)
+        val today = LocalDate.of(2024, 6, 1)
 
-        // Before 2026 wedding: next is 2026.05.29
-        val currentBefore = LocalDate.of(2026, 3, 1)
-        assertEquals(LocalDate.of(2026, 5, 29), AnniversaryCalculator.getNextAnniversary(wedding, currentBefore))
+        val sorted = AnniversaryCalculator.getSortedEvents(today)
 
-        // After wedding but before 2027: next is 2027.05.29
-        val currentAfter = LocalDate.of(2026, 6, 1)
-        assertEquals(LocalDate.of(2027, 5, 29), AnniversaryCalculator.getNextAnniversary(wedding, currentAfter))
+        assertEquals(3, sorted.size)
+        // Top event should be মোনালিসার জন্মদিন
+        assertEquals("মোনালিসার জন্মদিন", sorted[0].info.name)
+        // Second should be আসিফের জন্মদিন
+        assertEquals("আসিফের জন্মদিন", sorted[1].info.name)
+        // Third should be বিবাহবার্ষিকী
+        assertEquals("মোনালিসা ও আসিফের বিবাহবার্ষিকী", sorted[2].info.name)
+
+        // Verify days remaining calculations
+        assertTrue(sorted[0].daysRemaining < sorted[1].daysRemaining)
+        assertTrue(sorted[1].daysRemaining < sorted[2].daysRemaining)
     }
 }

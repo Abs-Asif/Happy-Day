@@ -9,6 +9,25 @@ object AnniversaryCalculator {
     data class DateDiff(val years: Int, val months: Int, val days: Int)
     data class MonthDayDiff(val months: Int, val days: Int)
 
+    data class EventInfo(
+        val name: String,
+        val originalDate: LocalDate,
+        val isBirthday: Boolean,
+        val personName: String = ""
+    )
+
+    data class SortedEvent(
+        val info: EventInfo,
+        val nextOccurrence: LocalDate,
+        val daysRemaining: Long
+    )
+
+    val trackedEvents = listOf(
+        EventInfo("মোনালিসার জন্মদিন", LocalDate.of(2008, 7, 5), isBirthday = true, personName = "মোনালিসা"),
+        EventInfo("আসিফের জন্মদিন", LocalDate.of(2003, 2, 18), isBirthday = true, personName = "আসিফ"),
+        EventInfo("মোনালিসা ও আসিফের বিবাহবার্ষিকী", LocalDate.of(2026, 5, 29), isBirthday = false)
+    )
+
     /**
      * Calculates the difference in years, months, and days between start and end.
      * Guaranteed to match standard calendar logic.
@@ -31,6 +50,21 @@ object AnniversaryCalculator {
     }
 
     /**
+     * Finds the next anniversary/occurrence date (either today or in the future).
+     * If start is in the future, the next occurrence is start itself.
+     */
+    fun getNextOccurrence(start: LocalDate, current: LocalDate): LocalDate {
+        if (current.isBefore(start)) {
+            return start
+        }
+        var next = start.withYear(current.year)
+        if (next.isBefore(current)) {
+            next = next.plusYears(1)
+        }
+        return next
+    }
+
+    /**
      * Finds the next anniversary date (either today or in the future).
      */
     fun getNextAnniversary(start: LocalDate, current: LocalDate): LocalDate {
@@ -39,6 +73,14 @@ object AnniversaryCalculator {
             anniv = anniv.plusYears(1)
         }
         return anniv
+    }
+
+    fun getSortedEvents(today: LocalDate): List<SortedEvent> {
+        return trackedEvents.map { event ->
+            val nextOccurrence = getNextOccurrence(event.originalDate, today)
+            val daysRemaining = ChronoUnit.DAYS.between(today, nextOccurrence)
+            SortedEvent(event, nextOccurrence, daysRemaining)
+        }.sortedBy { it.daysRemaining }
     }
 
     fun toBanglaDigits(input: String): String {
