@@ -106,23 +106,66 @@ class ReminderReceiver : BroadcastReceiver() {
                                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                             )
 
-                            // Use setExactAndAllowWhileIdle for exact delivery if allowed
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                                alarmManager.setExactAndAllowWhileIdle(
-                                    AlarmManager.RTC_WAKEUP,
-                                    triggerMillis,
-                                    pendingIntent
-                                )
-                            } else {
-                                alarmManager.set(
-                                    AlarmManager.RTC_WAKEUP,
-                                    triggerMillis,
-                                    pendingIntent
-                                )
-                            }
+                            scheduleAlarmCompat(alarmManager, triggerMillis, pendingIntent)
                         }
                     }
                 }
+            }
+        }
+
+        private fun scheduleAlarmCompat(
+            alarmManager: AlarmManager,
+            triggerMillis: Long,
+            pendingIntent: PendingIntent
+        ) {
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    if (alarmManager.canScheduleExactAlarms()) {
+                        alarmManager.setExactAndAllowWhileIdle(
+                            AlarmManager.RTC_WAKEUP,
+                            triggerMillis,
+                            pendingIntent
+                        )
+                    } else {
+                        alarmManager.setAndAllowWhileIdle(
+                            AlarmManager.RTC_WAKEUP,
+                            triggerMillis,
+                            pendingIntent
+                        )
+                    }
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    alarmManager.setExactAndAllowWhileIdle(
+                        AlarmManager.RTC_WAKEUP,
+                        triggerMillis,
+                        pendingIntent
+                    )
+                } else {
+                    alarmManager.set(
+                        AlarmManager.RTC_WAKEUP,
+                        triggerMillis,
+                        pendingIntent
+                    )
+                }
+            } catch (e: SecurityException) {
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        alarmManager.setAndAllowWhileIdle(
+                            AlarmManager.RTC_WAKEUP,
+                            triggerMillis,
+                            pendingIntent
+                        )
+                    } else {
+                        alarmManager.set(
+                            AlarmManager.RTC_WAKEUP,
+                            triggerMillis,
+                            pendingIntent
+                        )
+                    }
+                } catch (ex: Exception) {
+                    ex.printStackTrace()
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
 
