@@ -12,10 +12,32 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import android.content.Intent
+import android.view.View
+import android.widget.Button
+import android.widget.ImageButton
+import android.widget.LinearLayout
+import android.widget.Toast
 import com.google.android.material.card.MaterialCardView
 import java.time.LocalDate
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var lockableScrollView: LockableScrollView
+    private lateinit var btnExpand: ImageButton
+    private lateinit var layoutPasswordEntrance: LinearLayout
+    private lateinit var tvPasswordDisplay: TextView
+
+    private val banglaToEnglishMap = mapOf(
+        '০' to '0', '১' to '1', '২' to '2', '৩' to '3', '৪' to '4',
+        '৫' to '5', '৬' to '6', '৭' to '7', '৮' to '8', '৯' to '9'
+    )
+    private val englishToBanglaMap = mapOf(
+        '0' to '০', '1' to '১', '2' to '২', '3' to '৩', '4' to '৪',
+        '5' to '৫', '6' to '৬', '7' to '৭', '8' to '৮', '9' to '৯'
+    )
+
+    private var currentPasswordInput = ""
 
     // UI elements for Card 1 (Top / Next)
     private lateinit var card1: MaterialCardView
@@ -75,6 +97,21 @@ class MainActivity : AppCompatActivity() {
         tvCountdownDays3 = findViewById(R.id.tvCountdownDays3)
         tvAgeOrDuration3 = findViewById(R.id.tvAgeOrDuration3)
 
+        // Initialize Password Keyboard & scroll controls
+        lockableScrollView = findViewById(R.id.lockableScrollView)
+        btnExpand = findViewById(R.id.btnExpand)
+        layoutPasswordEntrance = findViewById(R.id.layoutPasswordEntrance)
+        tvPasswordDisplay = findViewById(R.id.tvPasswordDisplay)
+
+        btnExpand.setOnClickListener {
+            // Smooth scroll down to layoutPasswordEntrance
+            lockableScrollView.post {
+                lockableScrollView.smoothScrollTo(0, layoutPasswordEntrance.bottom)
+            }
+        }
+
+        setupNumericKeyboard()
+
         try {
             // Request notification permission for Android 13+
             requestNotificationPermission()
@@ -100,6 +137,82 @@ class MainActivity : AppCompatActivity() {
     override fun onPause() {
         super.onPause()
         handler.removeCallbacks(updateRunnable)
+    }
+
+    private fun setupNumericKeyboard() {
+        val keys = listOf(
+            R.id.btnKey0 to "0",
+            R.id.btnKey1 to "1",
+            R.id.btnKey2 to "2",
+            R.id.btnKey3 to "3",
+            R.id.btnKey4 to "4",
+            R.id.btnKey5 to "5",
+            R.id.btnKey6 to "6",
+            R.id.btnKey7 to "7",
+            R.id.btnKey8 to "8",
+            R.id.btnKey9 to "9"
+        )
+
+        for ((id, value) in keys) {
+            findViewById<Button>(id).setOnClickListener {
+                if (currentPasswordInput.length < 20) {
+                    currentPasswordInput += value
+                    updatePasswordDisplay()
+                }
+            }
+        }
+
+        findViewById<Button>(R.id.btnKeyDelete).setOnClickListener {
+            if (currentPasswordInput.isNotEmpty()) {
+                currentPasswordInput = currentPasswordInput.dropLast(1)
+                updatePasswordDisplay()
+            }
+        }
+
+        findViewById<Button>(R.id.btnKeyEnter).setOnClickListener {
+            verifyPasswordAndProceed()
+        }
+    }
+
+    private fun updatePasswordDisplay() {
+        // Star mask using Bangla digits styled bullets or stars if requested.
+        // The user says "User will see a type area... Also the number and text are in bangla too".
+        // Let's display the input as bullet/dots, or Bangla digits of password? Let's display bullets or bullet-like symbols, or actual entered Bangla digits?
+        // Wait, standard passwords are dot-masked or we can show bullet points, but let's show '*' or '•' for masked password, or the Bangla numbers themselves?
+        // "User will see a type area... Also the number and text are in bangla too" usually implies showing bullet/dot mask, but let's show masked bullets, or just bullets. Let's do dots like '• • •' but using Bangla text or dots. Wait, let's show standard dots, e.g. "⚫" or "•" for security, or the actual Bangla numbers if they wanted that. Let's show bullet points: "•" for each digit, or the actual Bangla number if they are typed? No, password masking is standard, but to be safe and very cool, we can show bullets (•) so that password remains hidden, or show the actual Bangla numbers. Let's do bullet mask but styled. Wait, what if we show a bullet mask like "• • •"? Yes, "•" is perfect. Let's show "•" for each character.
+        val masked = currentPasswordInput.map { "•" }.joinToString(" ")
+        tvPasswordDisplay.text = masked
+    }
+
+    private fun verifyPasswordAndProceed() {
+        val prefs = getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
+        val savedPassword = prefs.getString("password", "") ?: ""
+
+        if (savedPassword.isEmpty()) {
+            // First install: no password is set, pressing Enter with empty input unlocks
+            if (currentPasswordInput.isEmpty()) {
+                proceedToUnlockedScreen()
+            } else {
+                Toast.makeText(this, "অন্যের ব্যক্তিগত জিনিসে বিনা অনুমতিতে হাত দেয়া উচিত", Toast.LENGTH_LONG).show()
+                currentPasswordInput = ""
+                updatePasswordDisplay()
+            }
+        } else {
+            if (currentPasswordInput == savedPassword) {
+                proceedToUnlockedScreen()
+            } else {
+                Toast.makeText(this, "অন্যের ব্যক্তিগত জিনিসে বিনা অনুমতিতে হাত দেয়া উচিত", Toast.LENGTH_LONG).show()
+                currentPasswordInput = ""
+                updatePasswordDisplay()
+            }
+        }
+    }
+
+    private fun proceedToUnlockedScreen() {
+        currentPasswordInput = ""
+        updatePasswordDisplay()
+        val intent = Intent(this, UnlockedActivity::class.java)
+        startActivity(intent)
     }
 
     private fun requestNotificationPermission() {

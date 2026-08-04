@@ -12,12 +12,14 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <ScrollView
+    <Abdullah.and.monalisa.LockableScrollView
+        android:id="@+id/lockableScrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true">
 
         <LinearLayout
+            android:id="@+id/main_scroll_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -271,6 +273,195 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Expand / Scroll Down Button -->
+            <ImageButton
+                android:id="@+id/btnExpand"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:background="@android:color/transparent"
+                android:scaleType="fitCenter"
+                android:tint="@color/primary"
+                android:contentDescription="Expand"
+                app:srcCompat="@android:drawable/arrow_down_float" />
+
+            <!-- Password Entrance Section -->
+            <LinearLayout
+                android:id="@+id/layoutPasswordEntrance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="16dp"
+                android:layout_marginBottom="40dp"
+                android:visibility="visible">
+
+                <TextView
+                    android:id="@+id/tvPasswordHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="পাসওয়ার্ড লিখুন"
+                    android:textColor="@color/primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/li_ador_noirrit_regular"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Password Text area (non-editable with normal keyboard) -->
+                <TextView
+                    android:id="@+id/tvPasswordDisplay"
+                    android:layout_width="200dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/widget_bg_shape"
+                    android:gravity="center"
+                    android:textColor="@color/text_dark"
+                    android:textSize="24sp"
+                    android:letterSpacing="0.2"
+                    android:fontFamily="@font/li_ador_noirrit_regular"
+                    android:layout_marginBottom="20dp" />
+
+                <!-- 12 Button Bangla Keyboard Grid -->
+                <GridLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:columnCount="3"
+                    android:rowCount="4"
+                    android:alignmentMode="alignBounds"
+                    android:columnOrderPreserved="false">
+
+                    <!-- Row 1 -->
+                    <Button
+                        android:id="@+id/btnKey1"
+                        android:layout_width="72dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="4dp"
+                        android:text="১"
+                        android:textSize="20sp"
+                        android:textColor="@color/text_dark"
+                        android:backgroundTint="@color/background_pink"
+                        android:fontFamily="@font/li_ador_noirrit_regular" />
+                    <Button
+                        android:id="@+id/btnKey2"
+                        android:layout_width="72dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="4dp"
+                        android:text="২"
+                        android:textSize="20sp"
+                        android:textColor="@color/text_dark"
+                        android:backgroundTint="@color/background_pink"
+                        android:fontFamily="@font/li_ador_noirrit_regular" />
+                    <Button
+                        android:id="@+id/btnKey3"
+                        android:layout_width="72dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="4dp"
+                        android:text="৩"
+                        android:textSize="20sp"
+                        android:textColor="@color/text_dark"
+                        android:backgroundTint="@color/background_pink"
+                        android:fontFamily="@font/li_ador_noirrit_regular" />
+
+                    <!-- Row 2 -->
+                    <Button
+                        android:id="@+id/btnKey4"
+                        android:layout_width="72dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="4dp"
+                        android:text="৪"
+                        android:textSize="20sp"
+                        android:textColor="@color/text_dark"
+                        android:backgroundTint="@color/background_pink"
+                        android:fontFamily="@font/li_ador_noirrit_regular" />
+                    <Button
+                        android:id="@+id/btnKey5"
+                        android:layout_width="72dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="4dp"
+                        android:text="৫"
+                        android:textSize="20sp"
+                        android:textColor="@color/text_dark"
+                        android:backgroundTint="@color/background_pink"
+                        android:fontFamily="@font/li_ador_noirrit_regular" />
+                    <Button
+                        android:id="@+id/btnKey6"
+                        android:layout_width="72dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="4dp"
+                        android:text="৬"
+                        android:textSize="20sp"
+                        android:textColor="@color/text_dark"
+                        android:backgroundTint="@color/background_pink"
+                        android:fontFamily="@font/li_ador_noirrit_regular" />
+
+                    <!-- Row 3 -->
+                    <Button
+                        android:id="@+id/btnKey7"
+                        android:layout_width="72dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="4dp"
+                        android:text="৭"
+                        android:textSize="20sp"
+                        android:textColor="@color/text_dark"
+                        android:backgroundTint="@color/background_pink"
+                        android:fontFamily="@font/li_ador_noirrit_regular" />
+                    <Button
+                        android:id="@+id/btnKey8"
+                        android:layout_width="72dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="4dp"
+                        android:text="৮"
+                        android:textSize="20sp"
+                        android:textColor="@color/text_dark"
+                        android:backgroundTint="@color/background_pink"
+                        android:fontFamily="@font/li_ador_noirrit_regular" />
+                    <Button
+                        android:id="@+id/btnKey9"
+                        android:layout_width="72dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="4dp"
+                        android:text="৯"
+                        android:textSize="20sp"
+                        android:textColor="@color/text_dark"
+                        android:backgroundTint="@color/background_pink"
+                        android:fontFamily="@font/li_ador_noirrit_regular" />
+
+                    <!-- Row 4 -->
+                    <Button
+                        android:id="@+id/btnKeyDelete"
+                        android:layout_width="72dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="4dp"
+                        android:text="মুছুন"
+                        android:textSize="14sp"
+                        android:textColor="@color/primary"
+                        android:backgroundTint="@color/background_pink"
+                        android:fontFamily="@font/li_ador_noirrit_regular" />
+                    <Button
+                        android:id="@+id/btnKey0"
+                        android:layout_width="72dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="4dp"
+                        android:text="০"
+                        android:textSize="20sp"
+                        android:textColor="@color/text_dark"
+                        android:backgroundTint="@color/background_pink"
+                        android:fontFamily="@font/li_ador_noirrit_regular" />
+                    <Button
+                        android:id="@+id/btnKeyEnter"
+                        android:layout_width="72dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="4dp"
+                        android:text="প্রবেশ"
+                        android:textSize="14sp"
+                        android:textColor="@color/primary"
+                        android:backgroundTint="@color/background_pink"
+                        android:fontFamily="@font/li_ador_noirrit_regular" />
+
+                </GridLayout>
+
+            </LinearLayout>
+
         </LinearLayout>
-    </ScrollView>
+    </Abdullah.and.monalisa.LockableScrollView>
 </FrameLayout>

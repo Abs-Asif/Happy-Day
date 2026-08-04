@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:layout_marginBottom="8dp">
+
+    <TextView
+        android:id="@+id/tvTimeLabel"
+        android:layout_width="80dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_dark"
+        android:textSize="15sp"
+        android:fontFamily="@font/li_ador_noirrit_regular"
+        android:text="১ম বার:" />
+
+    <Button
+        android:id="@+id/btnSelectTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="১২:০০ PM"
+        android:textSize="14sp"
+        android:textColor="@color/primary"
+        android:backgroundTint="@color/background_pink"
+        android:fontFamily="@font/li_ador_noirrit_regular" />
+</LinearLayout>
