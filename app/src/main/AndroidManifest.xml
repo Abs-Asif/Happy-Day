@@ -23,6 +23,10 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".UnlockedActivity"
+            android:exported="false" />
+
         <!-- Broadcast Receivers -->
         <receiver
             android:name=".ReminderReceiver"

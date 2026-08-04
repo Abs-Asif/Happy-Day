@@ -30,7 +30,8 @@
             android:text="পরবর্তী ইভেন্ট"
             android:textColor="@color/primary"
             android:textSize="14sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:fontFamily="@font/li_ador_noirrit_regular" />
     </LinearLayout>
 
     <TextView
@@ -40,5 +41,6 @@
         android:text="০ দিন বাকি"
         android:textColor="@color/accent"
         android:textSize="16sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        android:fontFamily="@font/li_ador_noirrit_regular" />
 </LinearLayout>
